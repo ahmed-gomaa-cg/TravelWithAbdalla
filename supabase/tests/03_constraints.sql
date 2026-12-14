@@ -1,0 +1,76 @@
+-- SQL integrity test 3: check constraints, foreign keys and uniqueness, run as the privileged
+-- connecting role (RLS is not what is being tested here). Rolled back at the end.
+\set ON_ERROR_STOP on
+begin;
+\ir _helpers.sql
+\ir _fixtures.sql
+
+-- Reusable column list fragments are spelled out so each statement is self-explanatory.
+
+-- bookings
+select tap.throws($$insert into public.bookings (ref_code, trip_id, departure_id, subtotal, total, customer_name, customer_phone) values ('TWA-BBBBBB', 'ff000004-0000-4000-8000-000000000001', 'ff000007-0000-4000-8000-000000000001', 1, 1, 'x', '01312345678')$$, '23514', 'phone must start with 010/011/012/015', 'bookings_customer_phone_format');
+select tap.throws($$insert into public.bookings (ref_code, trip_id, departure_id, subtotal, total, customer_name, customer_phone) values ('TWA-BBBBBB', 'ff000004-0000-4000-8000-000000000001', 'ff000007-0000-4000-8000-000000000001', 1, 1, 'x', '0101234567')$$, '23514', 'phone must have 11 digits (too short)');
+select tap.throws($$insert into public.bookings (ref_code, trip_id, departure_id, subtotal, total, customer_name, customer_phone) values ('TWA-BBBBBB', 'ff000004-0000-4000-8000-000000000001', 'ff000007-0000-4000-8000-000000000001', 1, 1, 'x', '010123456789')$$, '23514', 'phone must have 11 digits (too long)');
+select tap.affected($$insert into public.bookings (ref_code, trip_id, departure_id, subtotal, total, customer_name, customer_phone) values ('TWA-BBBBBC', 'ff000004-0000-4000-8000-000000000001', 'ff000007-0000-4000-8000-000000000001', 1, 1, 'x', '01512345678')$$, 1, 'a valid 015 phone and reference are accepted');
+select tap.throws($$insert into public.bookings (ref_code, trip_id, departure_id, subtotal, total, customer_name, customer_phone) values ('TWA-BBBBBO', 'ff000004-0000-4000-8000-000000000001', 'ff000007-0000-4000-8000-000000000001', 1, 1, 'x', '01012345678')$$, '23514', 'reference may not contain the look-alike letter O');
+select tap.throws($$insert into public.bookings (ref_code, trip_id, departure_id, subtotal, total, customer_name, customer_phone) values ('TWA-BBBB01', 'ff000004-0000-4000-8000-000000000001', 'ff000007-0000-4000-8000-000000000001', 1, 1, 'x', '01012345678')$$, '23514', 'reference may not contain 0 or 1');
+select tap.throws($$insert into public.bookings (ref_code, trip_id, departure_id, subtotal, total, customer_name, customer_phone) values ('TWA-7K3M9Q', 'ff000004-0000-4000-8000-000000000001', 'ff000007-0000-4000-8000-000000000001', 1, 1, 'x', '01012345678')$$, '23505', 'reference codes are unique');
+select tap.throws($$insert into public.bookings (ref_code, trip_id, departure_id, adults, children, subtotal, total, customer_name, customer_phone) values ('TWA-BBBBBD', 'ff000004-0000-4000-8000-000000000001', 'ff000007-0000-4000-8000-000000000001', -1, 2, 1, 1, 'x', '01012345678')$$, '23514', 'adults cannot be negative', 'bookings_adults_nonneg');
+select tap.throws($$insert into public.bookings (ref_code, trip_id, departure_id, adults, children, subtotal, total, customer_name, customer_phone) values ('TWA-BBBBBD', 'ff000004-0000-4000-8000-000000000001', 'ff000007-0000-4000-8000-000000000001', 2, -1, 1, 1, 'x', '01012345678')$$, '23514', 'children cannot be negative', 'bookings_children_nonneg');
+select tap.throws($$insert into public.bookings (ref_code, trip_id, departure_id, adults, children, subtotal, total, customer_name, customer_phone) values ('TWA-BBBBBD', 'ff000004-0000-4000-8000-000000000001', 'ff000007-0000-4000-8000-000000000001', 0, 0, 1, 1, 'x', '01012345678')$$, '23514', 'a booking needs at least one traveller');
+select tap.throws($$insert into public.bookings (ref_code, trip_id, departure_id, subtotal, total, customer_name, customer_phone) values ('TWA-BBBBBD', 'ff000004-0000-4000-8000-000000000001', 'ff000007-0000-4000-8000-000000000001', -5, -5, 'x', '01012345678')$$, '23514', 'amounts cannot be negative');
+select tap.throws($$insert into public.bookings (ref_code, trip_id, departure_id, subtotal, discount, total, customer_name, customer_phone) values ('TWA-BBBBBD', 'ff000004-0000-4000-8000-000000000001', 'ff000007-0000-4000-8000-000000000001', 100, 10, 100, 'x', '01012345678')$$, '23514', 'total must equal subtotal minus discount');
+select tap.throws($$insert into public.bookings (ref_code, trip_id, departure_id, subtotal, total, deposit_amount, customer_name, customer_phone) values ('TWA-BBBBBD', 'ff000004-0000-4000-8000-000000000001', 'ff000007-0000-4000-8000-000000000001', 100, 100, 150, 'x', '01012345678')$$, '23514', 'deposit cannot exceed the total');
+select tap.throws($$insert into public.bookings (ref_code, trip_id, departure_id, subtotal, total, status, customer_name, customer_phone) values ('TWA-BBBBBD', 'ff000004-0000-4000-8000-000000000001', 'ff000007-0000-4000-8000-000000000001', 1, 1, 'paid', 'x', '01012345678')$$, '23514', 'booking status must be one of the five codes');
+select tap.throws($$insert into public.bookings (ref_code, trip_id, departure_id, subtotal, total, source, customer_name, customer_phone) values ('TWA-BBBBBD', 'ff000004-0000-4000-8000-000000000001', 'ff000007-0000-4000-8000-000000000001', 1, 1, 'tiktok', 'x', '01012345678')$$, '23514', 'booking source must be a known source');
+select tap.throws($$insert into public.bookings (ref_code, trip_id, departure_id, subtotal, total, locale, customer_name, customer_phone) values ('TWA-BBBBBD', 'ff000004-0000-4000-8000-000000000001', 'ff000007-0000-4000-8000-000000000001', 1, 1, 'fr', 'x', '01012345678')$$, '23514', 'booking locale must be ar or en');
+select tap.throws($$insert into public.bookings (ref_code, trip_id, departure_id, subtotal, total, customer_name, customer_phone) values ('TWA-BBBBBD', 'ff000004-0000-4000-8000-000000000001', 'ff000007-0000-4000-8000-000000000003', 1, 1, 'x', '01012345678')$$, '23503', 'a booking departure must belong to the booked trip', 'bookings_departure_belongs_to_trip');
+select tap.throws($$insert into public.bookings (ref_code, trip_id, departure_id, pickup_id, subtotal, total, customer_name, customer_phone) values ('TWA-BBBBBD', 'ff000004-0000-4000-8000-000000000001', 'ff000007-0000-4000-8000-000000000001', 'ff000003-0000-4000-8000-000000000002', 1, 1, 'x', '01012345678')$$, '23503', 'a booking pickup point must be offered by the booked trip', 'bookings_pickup_offered_by_trip');
+
+-- trips and departures
+select tap.throws($$insert into public.trips (slug, type_id, destination_id, title_ar, price_adult, price_child) values ('tap-active-trip', 'ff000002-0000-4000-8000-000000000001', 'ff000001-0000-4000-8000-000000000001', 'x', 1, 1)$$, '23505', 'trip slugs are unique');
+select tap.throws($$insert into public.trips (slug, type_id, destination_id, title_ar, price_adult, price_child) values ('Bad Slug', 'ff000002-0000-4000-8000-000000000001', 'ff000001-0000-4000-8000-000000000001', 'x', 1, 1)$$, '23514', 'trip slugs must be lowercase url-safe');
+select tap.throws($$insert into public.trips (slug, type_id, destination_id, title_ar, price_adult, price_child) values ('tap-neg', 'ff000002-0000-4000-8000-000000000001', 'ff000001-0000-4000-8000-000000000001', 'x', -1, 1)$$, '23514', 'trip prices cannot be negative');
+select tap.throws($$insert into public.trips (slug, type_id, destination_id, title_ar, price_adult, price_child, deposit_percent) values ('tap-dep', 'ff000002-0000-4000-8000-000000000001', 'ff000001-0000-4000-8000-000000000001', 'x', 1, 1, 101)$$, '23514', 'trip deposit percent is limited to 0-100');
+select tap.throws($$insert into public.trips (slug, type_id, destination_id, title_ar, price_adult, price_child, child_free_under_age) values ('tap-age', 'ff000002-0000-4000-8000-000000000001', 'ff000001-0000-4000-8000-000000000001', 'x', 1, 1, 30)$$, '23514', 'child free age is limited to 0-17');
+select tap.throws($$insert into public.trips (slug, type_id, destination_id, title_ar, price_adult, price_child) values ('tap-fk', gen_random_uuid(), 'ff000001-0000-4000-8000-000000000001', 'x', 1, 1)$$, '23503', 'a trip needs an existing trip type');
+select tap.throws($$insert into public.trip_departures (trip_id, departure_date, capacity, seats_reserved) values ('ff000004-0000-4000-8000-000000000001', '2026-12-05', 10, 11)$$, 'P0001', 'reserved seats cannot exceed capacity with stable admin error');
+select tap.throws($$insert into public.trip_departures (trip_id, departure_date, capacity) values ('ff000004-0000-4000-8000-000000000001', '2026-12-05', 0)$$, '23514', 'capacity must be positive');
+select tap.throws($$insert into public.trip_departures (trip_id, departure_date, end_date, capacity) values ('ff000004-0000-4000-8000-000000000001', '2026-12-05', '2026-12-04', 10)$$, '23514', 'end date cannot be before the start date');
+select tap.throws($$insert into public.trip_departures (trip_id, departure_date, capacity, price_adult_override) values ('ff000004-0000-4000-8000-000000000001', '2026-12-05', 10, -1)$$, '23514', 'price overrides cannot be negative');
+select tap.throws($$insert into public.trip_departures (trip_id, departure_date, capacity, status) values ('ff000004-0000-4000-8000-000000000001', '2026-12-05', 10, 'paused')$$, '23514', 'departure status must be open/full/closed/cancelled');
+select tap.throws($$insert into public.trip_images (trip_id, url, alt_ar, is_cover) values ('ff000004-0000-4000-8000-000000000001', 'https://example.invalid/d.jpg', 'x', true)$$, '23505', 'only one cover image per trip');
+select tap.throws($$insert into public.trip_pickups (trip_id, pickup_point_id) values ('ff000004-0000-4000-8000-000000000001', 'ff000003-0000-4000-8000-000000000001')$$, '23505', 'a pickup point is attached to a trip once');
+select tap.throws($$insert into public.trip_pickups (trip_id, pickup_point_id, extra_price) values ('ff000004-0000-4000-8000-000000000001', 'ff000003-0000-4000-8000-000000000002', -1)$$, '23514', 'pickup extra price cannot be negative');
+select tap.throws($$insert into public.trip_extras (trip_id, name_ar, price) values ('ff000004-0000-4000-8000-000000000001', 'x', -1)$$, '23514', 'extra price cannot be negative');
+select tap.affected($$insert into public.pickup_points (name_ar, city_ar) values ('tap new pickup', 'tap brand new city')$$, 1, 'new pickup cities need no code change (city is free text)');
+select tap.affected($$insert into public.destinations (slug, name_ar) values ('tap-brand-new-destination', 'x')$$, 1, 'new destinations need no code change (slug is data)');
+select tap.affected($$insert into public.trip_types (slug, name_ar) values ('tap-brand-new-type', 'x')$$, 1, 'new trip types need no code change (slug is data)');
+
+-- payments, reviews, inquiries, offers
+select tap.throws($$insert into public.payments (booking_id, amount, method) values ('ff000008-0000-4000-8000-000000000001', 0, 'cash')$$, '23514', 'payment amount must be positive');
+select tap.throws($$insert into public.payments (booking_id, amount, method) values ('ff000008-0000-4000-8000-000000000001', 5, 'bitcoin')$$, '23514', 'payment method must be known');
+select tap.throws($$insert into public.payments (booking_id, amount, method, status) values ('ff000008-0000-4000-8000-000000000001', 5, 'cash', 'done')$$, '23514', 'payment status must be known');
+select tap.throws($$insert into public.reviews (trip_id, name, rating, comment_source_locale, comment_ar) values ('ff000004-0000-4000-8000-000000000001', 'x', 6, 'ar', 'x')$$, '23514', 'rating cannot exceed 5');
+select tap.throws($$insert into public.reviews (trip_id, name, rating, comment_source_locale, comment_ar) values ('ff000004-0000-4000-8000-000000000001', 'x', 0, 'ar', 'x')$$, '23514', 'rating cannot be below 1');
+select tap.throws($$insert into public.reviews (trip_id, name, rating, comment_source_locale, comment_en) values ('ff000004-0000-4000-8000-000000000001', 'x', 5, 'ar', 'only English text')$$, '23514', 'the original comment must exist in its source language column');
+select tap.affected($$insert into public.reviews (trip_id, name, rating, comment_source_locale, comment_en) values ('ff000004-0000-4000-8000-000000000001', 'x', 5, 'en', 'An English-only original')$$, 1, 'an English original review needs no invented Arabic translation');
+select tap.throws($$insert into public.reviews (booking_id, trip_id, name, rating, comment_source_locale, comment_ar) values ('ff000008-0000-4000-8000-000000000001', 'ff000004-0000-4000-8000-000000000002', 'x', 5, 'ar', 'x')$$, '23503', 'a review linked to a booking must be for that booking trip');
+select tap.throws($$insert into public.inquiries (kind, name, phone) values ('complaint', 'x', '01012345678')$$, '23514', 'inquiry kind must be known');
+select tap.throws($$insert into public.inquiries (kind, name) values ('contact', 'x')$$, '23514', 'an inquiry needs a phone or an email');
+select tap.throws($$insert into public.inquiries (kind, name, phone, people_count) values ('group', 'x', '01012345678', 0)$$, '23514', 'inquiry people count must be positive');
+select tap.throws($$insert into public.offers (trip_id, label_ar, discount_percent, starts_at, ends_at) values ('ff000004-0000-4000-8000-000000000001', 'x', 101, now(), now() + interval '1 day')$$, '23514', 'discount is limited to 0-100');
+select tap.throws($$insert into public.offers (trip_id, label_ar, discount_percent, starts_at, ends_at) values ('ff000004-0000-4000-8000-000000000001', 'x', 10, now(), now() - interval '1 day')$$, '23514', 'an offer must end after it starts');
+
+-- settings, content
+select tap.throws($$insert into public.site_settings (key, group_key, value_type, value_number, value_text, label_ar) values ('tap.bad_mix', 'tap', 'number', 1, 'text too', 'x')$$, '23514', 'a setting may only fill the column of its own type');
+select tap.throws($$insert into public.site_settings (key, group_key, value_type, label_ar) values ('BadKey', 'tap', 'text', 'x')$$, '23514', 'setting keys must be dotted lowercase');
+select tap.throws($$insert into public.site_settings (key, group_key, value_type, label_ar) values ('tap.bad_type', 'tap', 'json', 'x')$$, '23514', 'setting value types are limited to the supported kinds');
+select tap.throws($$insert into public.media_assets (kind, external_url, storage_bucket, storage_path, alt_ar) values ('image', 'https://example.invalid/a.jpg', 'public-media', 'x/y.jpg', 'x')$$, '23514', 'a media asset has exactly one source');
+select tap.throws($$insert into public.media_assets (kind, external_url) values ('image', 'https://example.invalid/a.jpg')$$, '23514', 'a media asset needs alt text unless decorative');
+select tap.throws($$insert into public.navigation_items (placement, label_ar, href) values ('header', 'x', '//evil.example')$$, '23514', 'navigation links cannot be protocol-relative');
+select tap.throws($$insert into public.navigation_items (placement, label_ar, href) values ('header', 'x', 'javascript:alert(1)')$$, '23514', 'navigation links cannot run scripts');
+select tap.throws($$insert into public.content_sections (page_id, section_key, kind, cta_url) values ('ff00000f-0000-4000-8000-000000000001', 'cta', 'cta', '/trips')$$, '23514', 'a call-to-action link needs a label');
+select tap.throws($$insert into public.blog_posts (slug, title_ar, is_published) values ('tap-no-date', 'x', true)$$, '23514', 'a published post needs a publication date');
+
+rollback;

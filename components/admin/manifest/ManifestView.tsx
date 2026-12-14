@@ -1,0 +1,17 @@
+import { DataTable } from "@/components/admin/ui";
+import { manifestPrintModel, type ManifestMetadata, type ManifestRow } from "@/lib/admin/export/manifest";
+import { clock, date, money, number } from "@/lib/admin/bookings/core";
+import copy from "@/messages/admin/manifest.json";
+export function ManifestView({rows,metadata,print=false}:{rows:ManifestRow[];metadata:ManifestMetadata;print?:boolean}) {
+ const model=manifestPrintModel({rows,metadata});
+ return <div className="manifest-document grid min-w-0 gap-5" dir="rtl"><header className="grid gap-2"><h2 className="text-xl font-semibold text-navy">{metadata.tripName}</h2><p>{date(metadata.date||null)}</p><p className="text-sm text-muted">{`${copy.labels.generatedAt}: ${date(metadata.generatedAt,true)}`}</p></header>
+ <div className="grid grid-cols-2 gap-3 rounded-xl border border-line bg-white p-4 sm:grid-cols-4">{[[copy.labels.travellers,number(model.totals.travellers)],[copy.labels.total,money(model.totals.total)],[copy.labels.paid,money(model.totals.paid)],[copy.labels.remaining,money(model.totals.remaining)]].map(([label,value])=><div key={label}><p className="text-sm text-muted">{label}</p><strong>{value}</strong></div>)}</div>
+ {model.groups.map((group,index)=><section className="manifest-pickup grid min-w-0 gap-3" key={index}><h3 className="font-semibold text-navy">{`${group.pickupName||copy.unknown} · ${clock(group.pickupTime||null)}`}</h3>{print?<table className="manifest-print-table w-full border-collapse text-sm"><thead><tr>{[copy.labels.customerName,copy.labels.phone,copy.labels.travellers,copy.labels.paid,copy.labels.remaining,copy.labels.status,copy.labels.notes].map(label=><th className="border border-line p-2 text-start" key={label}>{label}</th>)}</tr></thead><tbody>{group.rows.map(row=><tr key={row.ref}><td className="border border-line p-2">{row.customer_name}<span className="block text-xs">{row.ref}</span></td><td className="border border-line p-2" dir="ltr">{row.phone}</td><td className="border border-line p-2">{number(row.travellers)}</td><td className="border border-line p-2">{money(row.paid)}</td><td className="border border-line p-2">{money(row.remaining)}</td><td className="border border-line p-2">{row.status}</td><td className="border border-line p-2">{row.notes}</td></tr>)}</tbody></table>:<DataTable rows={group.rows} getKey={row=>row.ref} columns={[
+ {key:"customer",label:copy.labels.customerName,render:row=><span>{row.customer_name}<span className="block text-xs">{row.ref}</span></span>},
+ {key:"phone",label:copy.labels.phone,render:row=><span dir="ltr">{row.phone}</span>},
+ {key:"travellers",label:copy.labels.travellers,render:row=><span>{number(row.travellers)}<span className="grid gap-1 text-xs"><span>{`${copy.labels.adults}: ${number(row.adults)}`}</span><span>{`${copy.labels.children}: ${number(row.children)}`}</span><span>{`${copy.labels.freeChildren}: ${number(row.free_children)}`}</span></span></span>},
+ {key:"paid",label:copy.labels.paid,render:row=>money(row.paid)}, {key:"remaining",label:copy.labels.remaining,render:row=>money(row.remaining)},
+ {key:"status",label:copy.labels.status,render:row=>row.status}, {key:"notes",label:copy.labels.notes,render:row=><span className="break-words">{row.notes}</span>},
+ ]}/>}<p className="rounded-lg bg-warm p-3">{`${copy.labels.pickupSubtotal}: ${number(group.totals.travellers)} ${copy.labels.travellers} · ${copy.labels.paid}: ${money(group.totals.paid)} · ${copy.labels.remaining}: ${money(group.totals.remaining)}`}</p></section>)}
+ </div>;
+}

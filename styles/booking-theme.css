@@ -1,0 +1,254 @@
+/* Public booking and form surfaces only. Core owns theme tokens and native color-scheme.
+ * Screen-only overrides preserve the original light print output and all existing layout.
+ */
+@media screen {
+  html[data-theme='dark'] .site-page {
+    --booking-error: #ffb4ab;
+    --booking-success: #8ddbb0;
+    --booking-disabled-bg: #3f4d5b;
+    --booking-disabled-text: #d7dee6;
+  }
+
+  /* Homepage quick search and full trip-listing filters. */
+  html[data-theme='dark'] .site-page .quick-search {
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+    border-block-start-color: var(--theme-accent);
+    box-shadow: 0 12px 38px rgb(0 0 0 / .24);
+  }
+
+  html[data-theme='dark'] .site-page .quick-search label,
+  html[data-theme='dark'] .site-page .preview-form label,
+  html[data-theme='dark'] .site-page .booking-lookup label {
+    color: var(--theme-text);
+  }
+
+  html[data-theme='dark'] .site-page :is(.quick-search, .preview-form, .booking-lookup) :is(input, select, textarea) {
+    background-color: var(--theme-surface-raised);
+    border-color: var(--theme-border);
+    color: var(--theme-text);
+  }
+
+  /* Booking sidebar and its prices, policies, and controls. */
+  html[data-theme='dark'] .site-page .booking-card {
+    background: var(--theme-surface-raised);
+    color: var(--theme-text);
+    border-block-start-color: var(--theme-accent);
+    box-shadow: 0 18px 48px rgb(0 0 0 / .32);
+  }
+
+  html[data-theme='dark'] .site-page .booking-card h2,
+  html[data-theme='dark'] .site-page .booking-card label,
+  html[data-theme='dark'] .site-page .booking-card > p:not(.eyebrow, .booking-note),
+  html[data-theme='dark'] .site-page .booking-card .booking-estimate span {
+    color: var(--theme-text);
+  }
+
+  html[data-theme='dark'] .site-page .booking-card .eyebrow,
+  html[data-theme='dark'] .site-page .booking-card fieldset legend,
+  html[data-theme='dark'] .site-page .booking-estimate strong,
+  html[data-theme='dark'] .site-page .booking-prices strong {
+    color: var(--theme-accent);
+  }
+
+  html[data-theme='dark'] .site-page .booking-note,
+  html[data-theme='dark'] .site-page .booking-card small {
+    color: var(--theme-muted);
+  }
+
+  html[data-theme='dark'] .site-page .booking-card :is(input, select, textarea) {
+    background-color: var(--theme-surface);
+    border-color: var(--theme-border);
+    color: var(--theme-text);
+  }
+
+  html[data-theme='dark'] .site-page .booking-card fieldset,
+  html[data-theme='dark'] .site-page .booking-estimate,
+  html[data-theme='dark'] .site-page .booking-prices {
+    border-color: var(--theme-border);
+  }
+
+  html[data-theme='dark'] .site-page .booking-policies a,
+  html[data-theme='dark'] .site-page .booking-card form > p:last-child a {
+    color: var(--theme-link);
+    text-decoration-color: var(--theme-accent);
+  }
+
+  html[data-theme='dark'] .site-page .booking-policies a:hover,
+  html[data-theme='dark'] .site-page .booking-card form > p:last-child a:hover {
+    color: var(--theme-text);
+  }
+
+  /* Inquiry/contact forms, booking lookup, status, summary, and payment instructions. */
+  html[data-theme='dark'] .site-page :is(.preview-form, .booking-lookup, .booking-status) {
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+  }
+
+  html[data-theme='dark'] .site-page :is(.preview-form, .booking-lookup, .booking-status) h2,
+  html[data-theme='dark'] .site-page :is(.booking-lookup, .booking-status) h3,
+  html[data-theme='dark'] .site-page .booking-status strong,
+  html[data-theme='dark'] .site-page .booking-summary dd {
+    color: var(--theme-text);
+  }
+
+  html[data-theme='dark'] .site-page :is(.preview-form, .booking-lookup, .booking-status) > p:not(.notice, .form-feedback),
+  html[data-theme='dark'] .site-page .booking-summary dt {
+    color: var(--theme-muted);
+  }
+
+  html[data-theme='dark'] .site-page .preview-form .notice,
+  html[data-theme='dark'] .site-page dialog:not(.gallery-dialog) .notice {
+    background: var(--theme-surface-raised);
+    color: var(--theme-muted);
+    border-inline-start-color: var(--theme-accent);
+  }
+
+  html[data-theme='dark'] .site-page .booking-summary > div {
+    border-block-end-color: var(--theme-border);
+  }
+
+  html[data-theme='dark'] .site-page :is(.booking-lookup, .booking-status) > section {
+    background: var(--theme-surface-raised);
+    color: var(--theme-text);
+    border: 1px solid var(--theme-border);
+    border-inline-start: 3px solid var(--theme-accent);
+  }
+
+  html[data-theme='dark'] .site-page :is(.booking-lookup, .booking-status) > section p {
+    color: var(--theme-muted);
+  }
+
+  html[data-theme='dark'] .site-page :is(.booking-lookup, .booking-status) > section strong,
+  html[data-theme='dark'] .site-page :is(.booking-lookup, .booking-status) > section bdi {
+    color: var(--theme-text);
+  }
+
+  /* Shared public preview dialogs; gallery-dialog remains owned by site-theme.css. */
+  html[data-theme='dark'] .site-page dialog:not(.gallery-dialog) {
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border: 1px solid var(--theme-border);
+    box-shadow: 0 24px 90px rgb(0 0 0 / .55);
+  }
+
+  html[data-theme='dark'] .site-page dialog:not(.gallery-dialog) .dialog-head {
+    background: var(--theme-surface-raised);
+    border-block-end-color: var(--theme-border);
+  }
+
+  html[data-theme='dark'] .site-page dialog:not(.gallery-dialog) .dialog-head h2,
+  html[data-theme='dark'] .site-page dialog:not(.gallery-dialog) .dialog-head button {
+    color: var(--theme-text);
+  }
+
+  html[data-theme='dark'] .site-page dialog:not(.gallery-dialog) .dialog-head button:hover {
+    background: var(--theme-bg);
+  }
+
+  html[data-theme='dark'] .site-page dialog:not(.gallery-dialog) .dialog-body {
+    background: var(--theme-surface);
+  }
+
+  /* Keep dark and gold actions recognisable without inverting the global navy brand. */
+  html[data-theme='dark'] .site-page :is(.quick-search, .preview-form, .booking-card, .booking-lookup, .mobile-booking, dialog:not(.gallery-dialog)) .btn-dark {
+    background: #0b1f3a;
+    color: #fff;
+    border: 1px solid var(--theme-border);
+  }
+
+  html[data-theme='dark'] .site-page :is(.quick-search, .preview-form, .booking-card, .booking-lookup, .mobile-booking, dialog:not(.gallery-dialog)) .btn-dark:hover {
+    background: #163354;
+    color: #fff;
+  }
+
+  html[data-theme='dark'] .site-page :is(.booking-card, .mobile-booking, dialog:not(.gallery-dialog)) .btn-gold {
+    background: var(--theme-accent);
+    color: var(--theme-on-accent);
+  }
+
+  html[data-theme='dark'] .site-page :is(.booking-card, .mobile-booking, dialog:not(.gallery-dialog)) .btn-gold:hover {
+    background: #efd39e;
+    color: var(--theme-on-accent);
+  }
+
+  /* Explicit focus, validation, and disabled states for owned public controls. */
+  html[data-theme='dark'] .site-page :is(.quick-search, .preview-form, .booking-card, .booking-lookup, .mobile-booking, dialog:not(.gallery-dialog)) :is(input, select, textarea, button, a):focus-visible {
+    outline-color: var(--theme-link);
+  }
+
+  html[data-theme='dark'] .site-page :is(.quick-search, .preview-form, .booking-card, .booking-lookup) :is(input, select, textarea):is([aria-invalid='true'], :user-invalid) {
+    border-color: var(--booking-error);
+    box-shadow: 0 0 0 1px var(--booking-error);
+  }
+
+  html[data-theme='dark'] .site-page :is(.quick-search, .preview-form, .booking-card, .booking-lookup) :is(input, select, textarea):is([aria-invalid='true'], :user-invalid):focus-visible {
+    outline-color: var(--booking-error);
+  }
+
+  html[data-theme='dark'] .site-page :is(.quick-search, .preview-form, .booking-card, .booking-lookup) :is(input, select, textarea):required:user-valid {
+    border-color: var(--booking-success);
+  }
+
+  html[data-theme='dark'] .site-page :is(.quick-search, .preview-form, .booking-card, .booking-lookup) :is(input, select, textarea):disabled {
+    background: var(--booking-disabled-bg);
+    border-color: #687584;
+    color: var(--booking-disabled-text);
+    opacity: 1;
+    cursor: not-allowed;
+  }
+
+  html[data-theme='dark'] .site-page :is(.quick-search, .preview-form, .booking-card, .booking-lookup) option:disabled {
+    color: var(--theme-muted);
+  }
+
+  html[data-theme='dark'] .site-page :is(.quick-search, .preview-form, .booking-card, .booking-lookup, .mobile-booking, dialog:not(.gallery-dialog)) .btn:disabled {
+    background: var(--booking-disabled-bg);
+    border-color: #687584;
+    color: var(--booking-disabled-text);
+    opacity: 1;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  html[data-theme='dark'] .site-page .form-feedback {
+    color: var(--theme-link);
+  }
+
+  html[data-theme='dark'] .site-page .booking-lookup > .form-feedback:not(:empty),
+  html[data-theme='dark'] .site-page .booking-card .form-feedback:not(:empty):not(:has(+ p)) {
+    color: var(--booking-error);
+  }
+
+  html[data-theme='dark'] .site-page .booking-card .form-feedback:not(:empty):has(+ p) {
+    color: var(--booking-success);
+  }
+
+  html[data-theme='dark'] .site-page .booking-lookup:has(> .form-feedback:not(:empty)),
+  html[data-theme='dark'] .site-page .booking-card:has(.form-feedback:not(:empty):not(:has(+ p))) {
+    border-block-start-color: var(--booking-error);
+  }
+
+  html[data-theme='dark'] .site-page .booking-lookup:has(.booking-summary),
+  html[data-theme='dark'] .site-page .booking-card:has(.form-feedback:not(:empty):has(+ p)) {
+    border-color: var(--booking-success);
+  }
+
+  /* Fixed mobile CTA only changes palette; positioning and safe-area layout stay untouched. */
+  html[data-theme='dark'] .site-page .mobile-booking {
+    background: rgb(33 48 64 / .98);
+    color: var(--theme-text);
+    border-block-start-color: var(--theme-border);
+    box-shadow: 0 -8px 24px rgb(0 0 0 / .3);
+  }
+
+  html[data-theme='dark'] .site-page .mobile-booking small {
+    color: var(--theme-muted);
+  }
+
+  html[data-theme='dark'] .site-page .mobile-booking strong {
+    color: var(--theme-text);
+  }
+}

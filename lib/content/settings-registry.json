@@ -1,0 +1,2504 @@
+[
+  {
+    "key": "branding.site_name",
+    "group": "branding",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": "سافر مع عبدالله",
+      "en": "Travel with Abdallah"
+    },
+    "label": {
+      "ar": "اسم الموقع",
+      "en": "Site name"
+    },
+    "help": {
+      "ar": "الاسم الذي يظهر في الهيدر والفوتر وعنوان المتصفح.",
+      "en": "The name shown in the header, footer and browser title."
+    }
+  },
+  {
+    "key": "branding.tagline",
+    "group": "branding",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": "اكتشف مع عبدالله",
+      "en": "Discover with Abdallah"
+    },
+    "label": {
+      "ar": "الشعار النصي",
+      "en": "Tagline"
+    },
+    "help": {
+      "ar": "جملة قصيرة تظهر بجوار الاسم.",
+      "en": "A short line shown next to the name."
+    }
+  },
+  {
+    "key": "branding.logo_icon",
+    "group": "branding",
+    "type": "media",
+    "public": true,
+    "defaultValue": null,
+    "label": {
+      "ar": "رمز الشعار",
+      "en": "Logo icon"
+    },
+    "help": {
+      "ar": "صورة الشراع المستخدمة في الهيدر والفوتر.",
+      "en": "The sailboat image used in the header and footer."
+    }
+  },
+  {
+    "key": "branding.logo_wordmark",
+    "group": "branding",
+    "type": "media",
+    "public": true,
+    "defaultValue": null,
+    "label": {
+      "ar": "الشعار المكتوب",
+      "en": "Logo wordmark"
+    },
+    "help": {
+      "ar": "نسخة الشعار التي تحتوي على الاسم.",
+      "en": "The logo version that contains the name."
+    }
+  },
+  {
+    "key": "branding.logo_light",
+    "group": "branding",
+    "type": "media",
+    "public": true,
+    "defaultValue": null,
+    "label": {
+      "ar": "الشعار الأبيض",
+      "en": "Light logo"
+    },
+    "help": {
+      "ar": "نسخة بيضاء للخلفيات الداكنة.",
+      "en": "A white version for dark backgrounds."
+    }
+  },
+  {
+    "key": "branding.default_share_image",
+    "group": "branding",
+    "type": "media",
+    "public": true,
+    "defaultValue": null,
+    "label": {
+      "ar": "صورة المشاركة الافتراضية",
+      "en": "Default share image"
+    },
+    "help": {
+      "ar": "الصورة التي تظهر عند مشاركة رابط لا توجد له صورة خاصة.",
+      "en": "The image shown when a link without its own image is shared."
+    }
+  },
+  {
+    "key": "contact.whatsapp_number",
+    "group": "contact",
+    "type": "text",
+    "format": "phone",
+    "public": true,
+    "defaultValue": null,
+    "label": {
+      "ar": "رقم الواتساب",
+      "en": "WhatsApp number"
+    },
+    "help": {
+      "ar": "بالصيغة الدولية بأرقام فقط، مثل 20 متبوعًا بالرقم بدون صفر البداية. اتركه فارغًا حتى يجهز الرقم.",
+      "en": "International format, digits only: country code 20 followed by the number without the leading zero. Leave empty until the number is ready."
+    }
+  },
+  {
+    "key": "contact.phone",
+    "group": "contact",
+    "type": "text",
+    "format": "phone",
+    "public": true,
+    "defaultValue": null,
+    "label": {
+      "ar": "رقم التليفون",
+      "en": "Phone number"
+    },
+    "help": {
+      "ar": "رقم الاتصال الذي يظهر في صفحة التواصل.",
+      "en": "The phone number shown on the contact page."
+    }
+  },
+  {
+    "key": "contact.email",
+    "group": "contact",
+    "type": "text",
+    "format": "email",
+    "public": true,
+    "defaultValue": null,
+    "label": {
+      "ar": "إيميل التواصل",
+      "en": "Contact email"
+    },
+    "help": {
+      "ar": "الإيميل الذي يظهر للعملاء.",
+      "en": "The email address shown to customers."
+    }
+  },
+  {
+    "key": "contact.address",
+    "group": "contact",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "العنوان",
+      "en": "Address"
+    },
+    "help": {
+      "ar": "عنوان المكتب إن وجد.",
+      "en": "The office address, if there is one."
+    }
+  },
+  {
+    "key": "social.facebook_url",
+    "group": "social",
+    "type": "text",
+    "format": "url",
+    "public": true,
+    "defaultValue": null,
+    "label": {
+      "ar": "رابط فيسبوك",
+      "en": "Facebook link"
+    },
+    "help": {
+      "ar": "رابط صفحة الفيسبوك الكامل يبدأ بـ https.",
+      "en": "The full link to the Facebook page, starting with https."
+    }
+  },
+  {
+    "key": "social.instagram_url",
+    "group": "social",
+    "type": "text",
+    "format": "url",
+    "public": true,
+    "defaultValue": null,
+    "label": {
+      "ar": "رابط إنستجرام",
+      "en": "Instagram link"
+    },
+    "help": {
+      "ar": "رابط حساب إنستجرام الكامل يبدأ بـ https.",
+      "en": "The full link to the Instagram account, starting with https."
+    }
+  },
+  {
+    "key": "booking.deposit_percent",
+    "group": "booking",
+    "type": "number",
+    "min": 0,
+    "max": 100,
+    "public": true,
+    "defaultValue": 25,
+    "label": {
+      "ar": "نسبة العربون الافتراضية (٪)",
+      "en": "Default deposit (%)"
+    },
+    "help": {
+      "ar": "نسبة العربون من إجمالي الحجز. يمكن تغييرها لكل رحلة على حدة. القيمة المقترحة 25.",
+      "en": "Deposit as a percentage of the booking total. Each trip can override it. Suggested value: 25."
+    }
+  },
+  {
+    "key": "booking.seat_hold_hours",
+    "group": "booking",
+    "type": "number",
+    "min": 1,
+    "max": 168,
+    "integer": true,
+    "public": true,
+    "defaultValue": 24,
+    "label": {
+      "ar": "مدة حجز الأماكن (ساعات)",
+      "en": "Seat hold time (hours)"
+    },
+    "help": {
+      "ar": "المدة التي تُحجز فيها الأماكن مؤقتًا قبل دفع العربون. القيمة المقترحة 24.",
+      "en": "How long seats are held before the deposit is paid. Suggested value: 24."
+    }
+  },
+  {
+    "key": "booking.low_seats_threshold",
+    "group": "booking",
+    "type": "number",
+    "min": 1,
+    "max": 50,
+    "integer": true,
+    "public": true,
+    "defaultValue": 5,
+    "label": {
+      "ar": "حد تنبيه آخر الأماكن",
+      "en": "Low-seats warning threshold"
+    },
+    "help": {
+      "ar": "عندما تقل الأماكن المتبقية عن هذا العدد يظهر تنبيه آخر الأماكن.",
+      "en": "A last-seats warning appears when fewer seats than this remain."
+    }
+  },
+  {
+    "key": "booking.max_requests_per_phone_per_day",
+    "group": "booking",
+    "type": "number",
+    "min": 1,
+    "max": 50,
+    "integer": true,
+    "public": false,
+    "defaultValue": 3,
+    "label": {
+      "ar": "أقصى عدد طلبات يوميًا لكل رقم",
+      "en": "Max requests per phone per day"
+    },
+    "help": {
+      "ar": "حماية من الطلبات المزيفة. تُطبَّق في خطوة الحجز.",
+      "en": "Protection against fake requests. Applied in the booking step."
+    }
+  },
+  {
+    "key": "announcement.enabled",
+    "group": "announcement",
+    "type": "boolean",
+    "public": true,
+    "defaultValue": false,
+    "label": {
+      "ar": "إظهار شريط الإعلان",
+      "en": "Show announcement bar"
+    },
+    "help": {
+      "ar": "يظهر الشريط أعلى كل الصفحات عند التفعيل.",
+      "en": "When on, the bar appears at the top of every page."
+    }
+  },
+  {
+    "key": "announcement.text",
+    "group": "announcement",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "نص الإعلان",
+      "en": "Announcement text"
+    },
+    "help": {
+      "ar": "جملة قصيرة، مثل خصم على رحلات الفيوم هذا الشهر.",
+      "en": "A short sentence, for example a discount on Fayoum trips this month."
+    }
+  },
+  {
+    "key": "announcement.link_url",
+    "group": "announcement",
+    "type": "text",
+    "format": "url",
+    "public": true,
+    "defaultValue": null,
+    "label": {
+      "ar": "رابط الإعلان",
+      "en": "Announcement link"
+    },
+    "help": {
+      "ar": "رابط اختياري عند الضغط على الإعلان.",
+      "en": "An optional link opened when the announcement is clicked."
+    }
+  },
+  {
+    "key": "features.show_reviews",
+    "group": "features",
+    "type": "boolean",
+    "public": true,
+    "defaultValue": true,
+    "label": {
+      "ar": "إظهار آراء العملاء",
+      "en": "Show customer reviews"
+    },
+    "help": {
+      "ar": "إخفاء أو إظهار قسم الآراء في الموقع.",
+      "en": "Hide or show the reviews section on the site."
+    }
+  },
+  {
+    "key": "features.show_blog",
+    "group": "features",
+    "type": "boolean",
+    "public": true,
+    "defaultValue": true,
+    "label": {
+      "ar": "إظهار دليل السفر",
+      "en": "Show travel guide"
+    },
+    "help": {
+      "ar": "إخفاء أو إظهار المقالات وروابطها.",
+      "en": "Hide or show the articles and their links."
+    }
+  },
+  {
+    "key": "features.show_offers",
+    "group": "features",
+    "type": "boolean",
+    "public": true,
+    "defaultValue": true,
+    "label": {
+      "ar": "إظهار العروض",
+      "en": "Show offers"
+    },
+    "help": {
+      "ar": "إخفاء أو إظهار صفحة العروض وروابطها.",
+      "en": "Hide or show the offers page and its links."
+    }
+  },
+  {
+    "key": "features.show_whatsapp_button",
+    "group": "features",
+    "type": "boolean",
+    "public": true,
+    "defaultValue": true,
+    "label": {
+      "ar": "إظهار زر الواتساب العائم",
+      "en": "Show floating WhatsApp button"
+    },
+    "help": {
+      "ar": "لا يظهر الزر فعليًا إلا بعد إدخال رقم الواتساب.",
+      "en": "The button only appears once a WhatsApp number is set."
+    }
+  },
+  {
+    "key": "features.show_group_inquiries",
+    "group": "features",
+    "type": "boolean",
+    "public": true,
+    "defaultValue": true,
+    "label": {
+      "ar": "إظهار طلبات الرحلات الجماعية",
+      "en": "Show group trip requests"
+    },
+    "help": {
+      "ar": "إخفاء أو إظهار صفحة وطلبات الرحلات الجماعية.",
+      "en": "Hide or show the group trips page and request form."
+    }
+  },
+  {
+    "key": "payment.instapay_handle",
+    "group": "payment",
+    "type": "text",
+    "format": "plain",
+    "public": false,
+    "defaultValue": null,
+    "label": {
+      "ar": "حساب إنستاباي",
+      "en": "InstaPay handle"
+    },
+    "help": {
+      "ar": "يُرسل للعميل بعد تأكيد الحجز. لا يظهر للزوار.",
+      "en": "Sent to the customer after the booking is confirmed. Not shown to visitors."
+    }
+  },
+  {
+    "key": "payment.wallet_number",
+    "group": "payment",
+    "type": "text",
+    "format": "phone",
+    "public": false,
+    "defaultValue": null,
+    "label": {
+      "ar": "رقم المحفظة",
+      "en": "Wallet number"
+    },
+    "help": {
+      "ar": "رقم المحفظة الإلكترونية لاستلام العربون.",
+      "en": "The e-wallet number used to receive deposits."
+    }
+  },
+  {
+    "key": "payment.account_holder_name",
+    "group": "payment",
+    "type": "text",
+    "format": "plain",
+    "public": false,
+    "defaultValue": null,
+    "label": {
+      "ar": "اسم صاحب الحساب",
+      "en": "Account holder name"
+    },
+    "help": {
+      "ar": "الاسم الواضح الذي يتأكد منه العميل قبل التحويل.",
+      "en": "The clear name the customer checks before transferring."
+    }
+  },
+  {
+    "key": "payment.instructions",
+    "group": "payment",
+    "type": "localized_text",
+    "public": false,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "تعليمات الدفع",
+      "en": "Payment instructions"
+    },
+    "help": {
+      "ar": "نص يُضاف لرسالة طريقة الدفع.",
+      "en": "Text added to the payment-method message."
+    }
+  },
+  {
+    "key": "notifications.admin_email",
+    "group": "notifications",
+    "type": "text",
+    "format": "email",
+    "public": false,
+    "defaultValue": null,
+    "label": {
+      "ar": "إيميل استقبال الطلبات",
+      "en": "Request notification email"
+    },
+    "help": {
+      "ar": "يصله إشعار مع كل طلب حجز جديد.",
+      "en": "Receives a notice for every new booking request."
+    }
+  },
+  {
+    "key": "seo.default_title",
+    "group": "seo",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": "سافر مع عبدالله | رحلات داخل مصر",
+      "en": "Travel with Abdallah | Trips inside Egypt"
+    },
+    "label": {
+      "ar": "العنوان الافتراضي لمحركات البحث",
+      "en": "Default search title"
+    },
+    "help": {
+      "ar": "يُستخدم عندما لا يكون للصفحة عنوان خاص.",
+      "en": "Used when a page has no title of its own."
+    }
+  },
+  {
+    "key": "seo.default_description",
+    "group": "seo",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": "رحلات داي يوز ويخوت وباقات إقامة ورحلات معالم داخل مصر.",
+      "en": "Day-use trips, yacht trips, resort packages and sightseeing days inside Egypt."
+    },
+    "label": {
+      "ar": "الوصف الافتراضي لمحركات البحث",
+      "en": "Default search description"
+    },
+    "help": {
+      "ar": "يُستخدم عندما لا يكون للصفحة وصف خاص.",
+      "en": "Used when a page has no description of its own."
+    }
+  },
+  {
+    "key": "ui_copy.common.skip_to_content",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "رابط تخطي المحتوى",
+      "en": "Skip-to-content link"
+    },
+    "help": {
+      "ar": "نص واجهة عادي بدون HTML أو أقواس. اترك اللغتين فارغتين لاستخدام ترجمة التطبيق الافتراضية.",
+      "en": "Plain interface text without HTML or braces. Leave both languages empty to use the default app translation."
+    }
+  },
+  {
+    "key": "ui_copy.common.main_navigation",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "وصف القائمة الرئيسية",
+      "en": "Main navigation label"
+    },
+    "help": {
+      "ar": "نص واجهة عادي بدون HTML أو أقواس. اترك اللغتين فارغتين لاستخدام ترجمة التطبيق الافتراضية.",
+      "en": "Plain interface text without HTML or braces. Leave both languages empty to use the default app translation."
+    }
+  },
+  {
+    "key": "ui_copy.common.language_switch_label",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "وصف تبديل اللغة",
+      "en": "Language switch label"
+    },
+    "help": {
+      "ar": "نص واجهة عادي بدون HTML أو أقواس. اترك اللغتين فارغتين لاستخدام ترجمة التطبيق الافتراضية.",
+      "en": "Plain interface text without HTML or braces. Leave both languages empty to use the default app translation."
+    }
+  },
+  {
+    "key": "ui_copy.common.back_home",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "زر العودة للرئيسية",
+      "en": "Back-home button"
+    },
+    "help": {
+      "ar": "نص واجهة عادي بدون HTML أو أقواس. اترك اللغتين فارغتين لاستخدام ترجمة التطبيق الافتراضية.",
+      "en": "Plain interface text without HTML or braces. Leave both languages empty to use the default app translation."
+    }
+  },
+  {
+    "key": "ui_copy.not_found.title",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "عنوان الصفحة غير الموجودة",
+      "en": "Not-found title"
+    },
+    "help": {
+      "ar": "نص واجهة عادي بدون HTML أو أقواس. اترك اللغتين فارغتين لاستخدام ترجمة التطبيق الافتراضية.",
+      "en": "Plain interface text without HTML or braces. Leave both languages empty to use the default app translation."
+    }
+  },
+  {
+    "key": "ui_copy.not_found.body",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "رسالة الصفحة غير الموجودة",
+      "en": "Not-found message"
+    },
+    "help": {
+      "ar": "نص واجهة عادي بدون HTML أو أقواس. اترك اللغتين فارغتين لاستخدام ترجمة التطبيق الافتراضية.",
+      "en": "Plain interface text without HTML or braces. Leave both languages empty to use the default app translation."
+    }
+  },
+  {
+    "key": "ui_copy.error.title",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "عنوان رسالة الخطأ",
+      "en": "Error title"
+    },
+    "help": {
+      "ar": "نص واجهة عادي بدون HTML أو أقواس. اترك اللغتين فارغتين لاستخدام ترجمة التطبيق الافتراضية.",
+      "en": "Plain interface text without HTML or braces. Leave both languages empty to use the default app translation."
+    }
+  },
+  {
+    "key": "ui_copy.error.body",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "نص رسالة الخطأ",
+      "en": "Error message"
+    },
+    "help": {
+      "ar": "نص واجهة عادي بدون HTML أو أقواس. اترك اللغتين فارغتين لاستخدام ترجمة التطبيق الافتراضية.",
+      "en": "Plain interface text without HTML or braces. Leave both languages empty to use the default app translation."
+    }
+  },
+  {
+    "key": "ui_copy.error.retry",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "زر إعادة المحاولة",
+      "en": "Retry button"
+    },
+    "help": {
+      "ar": "نص واجهة عادي بدون HTML أو أقواس. اترك اللغتين فارغتين لاستخدام ترجمة التطبيق الافتراضية.",
+      "en": "Plain interface text without HTML or braces. Leave both languages empty to use the default app translation."
+    }
+  },
+  {
+    "key": "system.demo_data",
+    "group": "system",
+    "type": "boolean",
+    "public": true,
+    "defaultValue": true,
+    "label": {
+      "ar": "البيانات الحالية تجريبية",
+      "en": "Content is demo data"
+    },
+    "help": {
+      "ar": "اجعلها مغلقة بعد استبدال البيانات التجريبية ببياناتك الحقيقية.",
+      "en": "Turn it off once the demo data has been replaced by your real data."
+    }
+  },
+  {
+    "key": "ui_copy.site.demo",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "معاينة تجريبية · الأسعار والمواعيد والسعات أمثلة، والصور توضيحية. الحجز غير متصل بعد.",
+      "en": "Demo preview · Sample prices, dates and seats; illustrative images. Booking is not connected yet."
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.unavailable",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "المحتوى غير متاح مؤقتًا. حاول لاحقًا؛ لا نعرض بيانات تجريبية بدل البيانات الحقيقية.",
+      "en": "Content is temporarily unavailable. Please try later; sample data is never substituted for live content."
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.trips",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "رحلتك القادمة تبدأ هنا",
+      "en": "Your next journey starts here"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.upcoming",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "قريبًا على الطريق",
+      "en": "On the horizon"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.types",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "اختر إيقاع رحلتك",
+      "en": "Find your kind of escape"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.destinations",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "بين الرمل والبحر",
+      "en": "Between sand and sea"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.destination",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "الوجهة",
+      "en": "Destination"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.type",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "نوع الرحلة",
+      "en": "Trip style"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.pickup",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "مكان التحرك",
+      "en": "Pickup point"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.date",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "موعد الرحلة",
+      "en": "Departure date"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.all",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "الكل",
+      "en": "All"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.search",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "ابحث عن رحلتك",
+      "en": "Find a trip"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.price",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "أقصى سعر للبالغ",
+      "en": "Maximum adult price"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.duration",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "المدة بالأيام",
+      "en": "Duration in days"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.sort",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "ترتيب الرحلات",
+      "en": "Sort trips"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.nearest",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "الأقرب موعدًا",
+      "en": "Next departure"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.price_asc",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "السعر: الأقل أولًا",
+      "en": "Price: low to high"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.price_desc",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "السعر: الأعلى أولًا",
+      "en": "Price: high to low"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.popularity",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "الأكثر حجزًا — غير متاح دون إحصاء عام موثوق",
+      "en": "Most booked — unavailable without a verified public metric"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.clear",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "مسح الفلاتر",
+      "en": "Clear filters"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.empty",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "لا توجد نتائج هنا الآن. جرّب اختيارات أخرى أو عد لاحقًا.",
+      "en": "Nothing here just yet. Try different options or check back soon."
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.details",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "اكتشف الرحلة",
+      "en": "Explore this trip"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.from",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "سعر البالغ للموعد المعروض",
+      "en": "Adult price for the shown departure"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.no_dates",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "لا توجد مواعيد قادمة منشورة",
+      "en": "No published upcoming departures"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.seats",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "أماكن متبقية",
+      "en": "Seats remaining"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.adult",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "البالغ",
+      "en": "Adult"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.child",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "الطفل",
+      "en": "Child"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.currency",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "جنيه",
+      "en": "EGP"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.program",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "تفاصيل تصنع يومك",
+      "en": "The shape of your day"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.includes",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "يشمل السعر",
+      "en": "Included"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.excludes",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "لا يشمل",
+      "en": "Not included"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.bring",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "ماذا تحضر معك",
+      "en": "What to bring"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.extras",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "إضافات اختيارية",
+      "en": "Optional extras"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.per_person",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "للشخص",
+      "en": "Per person"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.per_group",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "للمجموعة",
+      "en": "Per group"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.cancellation",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "الإلغاء والاسترجاع",
+      "en": "Cancellation and refunds"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.reviews",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "أصوات من رحلاتنا",
+      "en": "Stories from our travellers"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.no_reviews",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "لم تُنشر تقييمات حقيقية معتمدة بعد. نترك هذه المساحة لآراء أصحاب التجربة.",
+      "en": "No genuine, approved reviews have been published yet. This space is reserved for people who have travelled with us."
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.related",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "قد تعجبك أيضًا",
+      "en": "A little more inspiration"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.departures",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "اختر موعدك",
+      "en": "Choose your departure"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.preview_booking",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "معاينة اختيار الرحلة",
+      "en": "Preview your trip selection"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.booking_note",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "التقدير إرشادي؛ يُعاد احتساب السعر النهائي عند إرسال الطلب.",
+      "en": "This is an estimate; the final price is recalculated when you send your request."
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.close",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "إغلاق",
+      "en": "Close"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.gallery",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "معرض الصور",
+      "en": "Photo gallery"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.image_fallback",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "الصورة غير متاحة حاليًا",
+      "en": "Image currently unavailable"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.missing_photo",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "مساحة للصورة الأصلية قبل الإطلاق",
+      "en": "Original photography to be supplied before launch"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.illustrative",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "صور توضيحية، وليست توثيقًا للرحلة أو الوجهة المعروضة.",
+      "en": "Illustrative images, not photographs of the listed trip or destination."
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.expand",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "تكبير الصورة",
+      "en": "Enlarge photo"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.previous_image",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "الصورة السابقة",
+      "en": "Previous image"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.next_image",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "الصورة التالية",
+      "en": "Next image"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.image_count",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "الصورة",
+      "en": "Image"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.of",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "من",
+      "en": "of"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.thumbnail_image",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "عرض الصورة",
+      "en": "View image"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.best_time",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "أفضل وقت للزيارة",
+      "en": "When to go"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.blog",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "دفتر الرحلات",
+      "en": "The travel journal"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.read",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "اقرأ الحكاية",
+      "en": "Read the story"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.offers",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "فرص لرحلة أجمل",
+      "en": "A timely escape"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.offer_until",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "متاح حتى",
+      "en": "Available until"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.discount",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "خصم",
+      "en": "Off"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.about",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "عن عبدالله",
+      "en": "About Abdallah"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.portrait",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "صورة عبدالله الأصلية ستضاف هنا قبل الإطلاق؛ لا نستخدم صورة لشخص آخر.",
+      "en": "Abdallah’s own portrait will be added before launch; we do not use someone else’s photograph."
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.groups",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "لحظات أجمل معًا",
+      "en": "Better moments, together"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.contact",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "خلّينا نخطط ليوم مختلف",
+      "en": "Let’s plan a different kind of day"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.channels_pending",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "بيانات التواصل الرسمية لم تُضف بعد. يمكنك إرسال طلب عبر النموذج أدناه.",
+      "en": "Official contact details are not available yet. You can send a request using the form below."
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.faq",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "قبل أن تجهّز حقيبتك",
+      "en": "Before you pack"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.category",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "التصنيف",
+      "en": "Category"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.faq_search",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "ابحث في الأسئلة",
+      "en": "Search questions"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.policies",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "السياسات",
+      "en": "Policies"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.unpublished",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "هذه السياسة لم تُعتمد أو تُنشر بعد. لا توجد شروط نافذة معروضة هنا. يضيف المالك النص المعتمد قبل تشغيل الحجز.",
+      "en": "This policy has not been approved or published. No enforceable terms are displayed here. The owner will add the approved policy before booking opens."
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.private_yacht",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "مساحة بحرية لمجموعتك",
+      "en": "A private day on the water"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.quote",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "اطلب عرض سعر",
+      "en": "Request a quote"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.form_title",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "احكِ لنا عن خطتك",
+      "en": "Tell us what you have in mind"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.form_note",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "سيصل طلبك إلى فريقنا للمتابعة؛ إرسال الطلب لا يؤكد حجزًا.",
+      "en": "Your request will be sent to our team for follow-up; submitting it does not confirm a booking."
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.name",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "الاسم",
+      "en": "Name"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.phone",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "رقم موبايل مصري",
+      "en": "Egyptian mobile number"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.organization",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "اسم المجموعة أو المؤسسة (اختياري)",
+      "en": "Group or organisation (optional)"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.people",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "عدد الأفراد",
+      "en": "Group size"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.preferred_date",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "التاريخ المناسب (اختياري)",
+      "en": "Preferred date (optional)"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.message",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "رسالتك",
+      "en": "Your message"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.submit",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "إرسال الطلب",
+      "en": "Send request"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.form_invalid",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "راجع الاسم والرسالة ورقم الموبايل المصري (11 رقمًا يبدأ بـ 010 أو 011 أو 012 أو 015)، وعدد الأفراد إن طُلب.",
+      "en": "Check your name, message and Egyptian mobile number (11 digits starting 010, 011, 012 or 015), and the group size where required."
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.form_preview",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "تم تسجيل طلبك وسنتابع معك.",
+      "en": "Your request has been recorded for follow-up."
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.booking_status",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "متابعة الحجز",
+      "en": "Booking status"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.status_note",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "أدخل رقم الحجز ورقم الموبايل المستخدم عند الطلب لعرض الحالة.",
+      "en": "Enter your booking reference and the mobile number used for the request to view its status."
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.whatsapp",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "تواصل عبر واتساب",
+      "en": "Contact on WhatsApp"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.whatsapp_note",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "هذه معاينة واتساب فقط. رقم التواصل غير مُعدّ ولا يتم إرسال أي رسالة أو طلب حجز.",
+      "en": "This is a WhatsApp preview only. The contact number is not configured, and no message or booking request is sent."
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.menu",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "القائمة",
+      "en": "Menu"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.book",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "احجز الآن",
+      "en": "Book now"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.quick_links",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "على مهل، اكتشف المزيد",
+      "en": "A little further"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.footer_about",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "رحلات داخل مصر، وتفاصيل تستحق أن تعيشها. اكتشف الخيارات وخطط ليومك القادم.",
+      "en": "Journeys within Egypt, with details worth slowing down for. Explore the possibilities and plan your next escape."
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.footer_note",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "رحلات داخل مصر · تواصل معنا لترتيب رحلتك",
+      "en": "Journeys around Egypt · Contact us to plan your trip"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.child_free",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "أقل من هذا العمر دون رسوم (سنوات)",
+      "en": "Below this age: free (years)"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.day",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "اليوم",
+      "en": "Day"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.local_pickup",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "التجمع المحلي حسب تفاصيل الرحلة؛ لا توجد نقاط مواصلات منشورة.",
+      "en": "Local meeting as described in the trip details; no transport pickup points are published."
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.back_trips",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "كل الرحلات",
+      "en": "All trips"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.values",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "ما نضعه في كل رحلة",
+      "en": "What matters on every journey"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.policies_cancellation",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "سياسة الإلغاء والاسترجاع",
+      "en": "Cancellation and refund policy"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.policies_privacy",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "سياسة الخصوصية",
+      "en": "Privacy policy"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.policies_terms",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "الشروط والأحكام",
+      "en": "Terms and conditions"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.track_booking",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "متابعة حجزك",
+      "en": "Track your booking"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  },
+  {
+    "key": "ui_copy.site.more_links",
+    "group": "ui_copy",
+    "type": "localized_text",
+    "public": true,
+    "defaultValue": {
+      "ar": null,
+      "en": null
+    },
+    "label": {
+      "ar": "المزيد",
+      "en": "More"
+    },
+    "help": {
+      "ar": "نص واجهة قابل للتعديل، بدون HTML أو أقواس.",
+      "en": "Editable interface text, without HTML or braces."
+    }
+  }
+]

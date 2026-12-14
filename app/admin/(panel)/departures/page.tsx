@@ -1,0 +1,22 @@
+import { getAdminTranslations } from "@/lib/admin/messages";
+import { getAdminSource, demoRows, liveQuery } from "@/lib/admin/source";
+import { requireStaff } from "@/lib/admin/auth";
+import { PageHeader } from "@/components/admin/ui";
+import { DepartureManager } from "@/components/admin/departures/DepartureManager";
+type Search = Promise<{ trip?: string; month?: string }>;
+type Trip = { id:string; title_ar:string; is_active?:boolean };
+type Departure = {id:string;trip_id:string;departure_date:string;end_date:string|null;capacity:number;seats_reserved:number;price_adult_override:number|null;price_child_override:number|null;status:string};
+export default async function DeparturesPage({ searchParams }: { searchParams: Search }) {
+ await requireStaff(); const query=await searchParams; const source=await getAdminSource(); const t=await getAdminTranslations("Admin.departures");
+ let trips:Trip[]=[], departures:Departure[]=[];
+ if(source.mode==="demo"){ trips=[...demoRows<Trip>(source,"trips")]; departures=[...demoRows<Departure>(source,"trip_departures")]; }
+ else { const [tr,dr]=await Promise.all([liveQuery(source,"trips").select("id,title_ar,is_active").order("title_ar"),liveQuery(source,"trip_departures").select("id,trip_id,departure_date,end_date,capacity,seats_reserved,price_adult_override,price_child_override,status").order("departure_date")]); if(tr.error)throw tr.error;if(dr.error)throw dr.error; trips=(tr.data??[]) as Trip[];departures=(dr.data??[]) as Departure[]; }
+ const month=/^\d{4}-\d{2}$/.test(query.month??"")?query.month!:new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit"}).format(new Date()).slice(0,7);
+ const [y,m]=month.split("-").map(Number); const monthLabel=new Intl.DateTimeFormat("ar-EG-u-nu-latn",{timeZone:"Africa/Cairo",year:"numeric",month:"long"}).format(new Date(Date.UTC(y,m-1,15))); const selectedTrip=query.trip??"";const tripMap=new Map<string,Trip>(trips.map(x=>[x.id,x]));
+ const rows=departures.filter(d=>d.departure_date?.startsWith(month)&&(!selectedTrip||d.trip_id===selectedTrip)).map(d=>({...d,title_ar:tripMap.get(d.trip_id)?.title_ar??""}));
+ const first=new Date(Date.UTC(y,m-1,1)).getUTCDay();const days=new Date(Date.UTC(y,m,0)).getUTCDate(); const cells:Array<string|null>=[...Array(first).fill(null),...Array.from({length:days},(_,i)=>String(i+1).padStart(2,"0"))];
+ const prev=new Date(Date.UTC(y,m-2,1)).toISOString().slice(0,7),next=new Date(Date.UTC(y,m,1)).toISOString().slice(0,7);const byDay=new Map<string,number>();for(const r of rows)byDay.set(r.departure_date.slice(-2),(byDay.get(r.departure_date.slice(-2))??0)+1);
+ return <><PageHeader title={t("title")} description={t("calendarDescription")}/><section className="mb-5 grid gap-3 sm:grid-cols-[1fr_auto]"><form method="get" className="flex flex-wrap items-end gap-3"><label className="grid gap-1">{t("trip")}<select name="trip" defaultValue={selectedTrip} className="min-h-11 rounded border px-3"><option value="">{t("allTrips")}</option>{trips.map(x=><option key={x.id} value={x.id}>{x.title_ar}</option>)}</select></label><input type="hidden" name="month" value={month}/><button className="min-h-11 rounded border px-4">{t("filter")}</button></form><nav className="flex items-center justify-between gap-2"><a className="min-h-11 rounded border px-3 py-2" href={`?month=${prev}${selectedTrip?`&trip=${selectedTrip}`:""}`}>{t("previousMonth")}</a><strong>{monthLabel}</strong><a className="min-h-11 rounded border px-3 py-2" href={`?month=${next}${selectedTrip?`&trip=${selectedTrip}`:""}`}>{t("nextMonth")}</a></nav></section>
+ <section aria-label={t("monthlyCalendar")} className="mb-6 hidden grid-cols-7 gap-1 sm:grid">{[t("sun"),t("mon"),t("tue"),t("wed"),t("thu"),t("fri"),t("sat")].map(day=><div key={day} className="p-2 text-center text-sm font-semibold">{day}</div>)}{cells.map((day,i)=><div key={`${day}-${i}`} className="min-h-20 rounded border border-line bg-white p-2"><span>{day??""}</span>{day&&byDay.has(day)&&<span className="mt-1 block rounded bg-teal/10 px-2 py-1 text-xs">{byDay.get(day)} · {t("departures")}</span>}</div>)}</section>
+ <DepartureManager trips={trips} rows={rows} tripId={selectedTrip} copy={Object.fromEntries(["created","skipped","saved","addDeparture","trip","from","to","capacity","endOffset","adultPrice","childPrice","create","reserved","remaining","endDate","save","reopen","close","cancelDeparture","manifest","sun","mon","tue","wed","thu","fri","sat","open","full","closed","cancelled"].map(k=>[k,t(k)]))}/></>;
+}

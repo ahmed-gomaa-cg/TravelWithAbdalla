@@ -1,0 +1,36 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
+const copy=require("../../../messages/admin/bookings.json");
+const manifest=require("../../../messages/admin/manifest.json");
+const common=require("../../../messages/admin/common.json");
+const id="b0000000-0000-4000-8000-000000000001";
+const setValue=(selector,value)=>`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)throw Error('Missing field '+${JSON.stringify(selector)});const setter=Object.getOwnPropertyDescriptor(e.tagName==='SELECT'?HTMLSelectElement.prototype:HTMLInputElement.prototype,'value').set;setter.call(e,${JSON.stringify(value)});e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));})()`;
+module.exports={name:"bookings",async run(ctx){
+ const settle=()=>ctx.evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))");
+ const noOverflow=async label=>{const result=await ctx.evaluate("({ok:document.documentElement.scrollWidth<=document.documentElement.clientWidth,width:innerWidth,scroll:document.documentElement.scrollWidth,wide:[...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().width>innerWidth).slice(0,5).map(e=>({tag:e.tagName,cls:e.className,width:e.getBoundingClientRect().width}))})");await ctx.check(result.ok,`horizontal overflow: ${label} ${JSON.stringify(result)}`);};
+ const readonly=async()=>ctx.wait(`document.querySelector('main [role="alert"]')?.textContent.includes(${JSON.stringify(common.demoReadOnly)})`);
+ for(const role of ["owner","staff"]){
+  await ctx.loginDemo(role);
+  for(const width of [360,1440]){
+   await ctx.viewport(width);await ctx.goto(`/admin/bookings?role=${role}&width=${width}`);await ctx.wait("document.querySelector('main input[name=q]')!==null");await settle();await noOverflow(`${role} list ${width}`);await ctx.screenshot(`bookings-${role}-list-${width}`);await ctx.check(await ctx.evaluate("getComputedStyle(document.querySelector('main button.bg-navy')).color==='rgb(255, 255, 255)'"),'primary button text must remain visible');if(width===360){await ctx.evaluate("document.querySelector('main button[aria-controls=booking-filter-fields]').click()");await ctx.wait("document.querySelector('main button[aria-controls=booking-filter-fields]').getAttribute('aria-expanded')==='true'");await noOverflow(`${role} expanded filters ${width}`);await ctx.evaluate("document.querySelector('main button[aria-controls=booking-filter-fields]').click()");}
+   await ctx.check(await ctx.evaluate(`document.querySelector('main').textContent.includes(${JSON.stringify(copy.statuses.pending)})`),"booking status labels missing");
+   await ctx.goto(`/admin/bookings/${id}?width=${width}`);await ctx.wait("document.querySelector('main textarea[name=note]')!==null");await settle();await noOverflow(`${role} detail ${width}`);await ctx.screenshot(`bookings-${role}-detail-${width}`);
+   await ctx.evaluate(`document.querySelector('main textarea[name=note]').form.requestSubmit()`);await readonly();
+   await ctx.evaluate(`(()=>{const button=document.querySelector('main button[name=status][value=confirmed]');button.form.requestSubmit(button)})()`);await readonly();
+   await ctx.evaluate(setValue('main input[name=amount]',"100"));await ctx.evaluate(`document.querySelector('main input[name=amount]').form.requestSubmit()`);await readonly();
+   await ctx.goto(`/admin/bookings/new?role=${role}&width=${width}`);await ctx.wait("document.querySelector('main input[name=customer_name]')!==null");await settle();
+   await ctx.evaluate(`(()=>{const selects=document.querySelectorAll('main select');for(const i of [1,2]){const s=selects[i];if(s.options.length>1){Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(s,s.options[1].value);s.dispatchEvent(new Event('change',{bubbles:true}));}}})()`);
+   await ctx.evaluate(setValue('main input[name=customer_name]',"Demo User"));await ctx.evaluate(setValue('main input[name=customer_phone]',"01000000001"));await ctx.evaluate(`document.querySelector('main input[name=customer_name]').form.requestSubmit()`);await readonly();await ctx.check(await ctx.evaluate("(()=>{const c=document.querySelector('main input[type=checkbox]');return !c||(c.getBoundingClientRect().width<=24&&c.closest('label').getBoundingClientRect().height>=44)})()"),'extra checkbox should remain compact with a 44px label target');await noOverflow(`${role} new ${width}`);await ctx.screenshot(`bookings-${role}-new-${width}`);
+   await ctx.goto(`/admin/manifest?role=${role}&width=${width}`);await ctx.wait("document.querySelector('main select[name=departure]')!==null");await settle();await noOverflow(`${role} manifest ${width}`);await ctx.screenshot(`bookings-${role}-manifest-${width}`);
+   await ctx.check(await ctx.evaluate(`document.querySelector('main').textContent.includes(${JSON.stringify(manifest.labels.pickupSubtotal)})`),"grouped pickup totals missing");
+   const departure=await ctx.evaluate("document.querySelector('main select[name=departure]').value");
+   for(const format of ["xlsx","csv"]){const response=await ctx.evaluate(`fetch('/admin/manifest/${format}?departure=${departure}').then(async r=>({status:r.status,disposition:r.headers.get('content-disposition'),type:r.headers.get('content-type'),size:(await r.arrayBuffer()).byteLength}))`);await ctx.check(response.status===200&&response.size>100&&response.disposition.includes("filename*=UTF-8''"),`${role} ${format} export failed: ${JSON.stringify(response)}`);}
+   await ctx.goto(`/admin/manifest/print?departure=${departure}&width=${width}`);await ctx.wait("document.querySelector('.manifest-print-table')!==null");await noOverflow(`${role} print ${width}`);await ctx.screenshot(`bookings-${role}-print-${width}`);
+  }
+  const uploadResult=await ctx.evaluate(`(()=>{const form=new FormData();form.set('bookingId',${JSON.stringify(id)});form.set('file',new File([new Uint8Array(2*1024*1024)],'demo.pdf',{type:'application/pdf'}));return fetch('/admin/bookings/receipts',{method:'POST',body:form}).then(r=>r.json());})()`);await ctx.check(uploadResult.code==='demo_read_only'&&uploadResult.error===common.demoReadOnly,'demo receipt upload must be read-only above 1 MiB');
+  await ctx.goto("/admin/bookings?status=confirmed&source=phone");await ctx.wait("document.querySelector('main input[name=q]')!==null");await ctx.check(await ctx.evaluate(`document.querySelector('main nav a:last-child').href.includes('status=confirmed')&&document.querySelector('main nav a:last-child').href.includes('source=phone')`),"pagination dropped active filters");
+  await ctx.goto("/admin/bookings?q=NO-MATCH-BOOKINGS");await ctx.wait(`document.querySelector('main').textContent.includes(${JSON.stringify(copy.empty)})`);
+ }
+ await ctx.clearCookies();
+ for(const path of ["/admin/bookings",`/admin/bookings/${id}`,"/admin/bookings/new","/admin/manifest","/admin/manifest/xlsx?departure="+id,"/admin/manifest/csv?departure="+id,"/admin/manifest/print?departure="+id]){const url=await ctx.evaluate(`fetch(${JSON.stringify(path)}).then(r=>r.url)`);await ctx.check(new URL(url).pathname==="/admin/login",`anonymous access not blocked: ${path}`);}
+ await ctx.check(ctx.consoleErrors.length===0,`browser errors: ${ctx.consoleErrors.join(" | ")}`);
+}};

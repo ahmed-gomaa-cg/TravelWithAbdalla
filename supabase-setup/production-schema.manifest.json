@@ -1,0 +1,97 @@
+{
+  "formatVersion": 1,
+  "purpose": "Fresh Supabase production schema handoff; no seed or business data",
+  "project": {
+    "ref": "wvcuegumvlwbsxwhzxqz",
+    "origin": "https://wvcuegumvlwbsxwhzxqz.supabase.co"
+  },
+  "generator": {
+    "path": "scripts/prepare-production-schema.mjs",
+    "sha256": "4e0e7154a61acc48ea92ade0c908d828e59b69bd6af19b91c33391d788791637"
+  },
+  "migrationDirectory": "supabase/migrations",
+  "migrationCount": 15,
+  "migrations": [
+    {
+      "file": "20261022000100_helpers.sql",
+      "bytes": 894,
+      "sha256": "c30642dc079a91cf1570c91094c3376b6adf9db2a4cc77015c62b58bce37ffad"
+    },
+    {
+      "file": "20261022000200_catalog_tables.sql",
+      "bytes": 14474,
+      "sha256": "c9e316c19372e4fa9a34efdddcb9d2e6f8b204a5c6e20b72f988fc3995234538"
+    },
+    {
+      "file": "20261022000300_booking_tables.sql",
+      "bytes": 12303,
+      "sha256": "1925ec1159b7e8026fc601545ea3118ad7cbbf75faf0548c71b974d0b97e2238"
+    },
+    {
+      "file": "20261022000400_content_settings_tables.sql",
+      "bytes": 17240,
+      "sha256": "f5966e0045cb02acc837fc60edcc3a584f701075109e6e55f67c1e1868934616"
+    },
+    {
+      "file": "20261022000500_profiles_and_access.sql",
+      "bytes": 4551,
+      "sha256": "0c2319648c0a64e18745b6241b9fd11e4096c05fcf50af5b0b90f2c538d2240d"
+    },
+    {
+      "file": "20261022000600_audit_triggers.sql",
+      "bytes": 4293,
+      "sha256": "94ba7be348b3671ffb7cb4577674677c5e4cd5242a3ef65897a5363bac0891f1"
+    },
+    {
+      "file": "20261022000700_privileges_and_rls.sql",
+      "bytes": 19581,
+      "sha256": "cb86bc52aa4d2bff0756fd96d2f0ce06d67a6bf6374ca53019f54e9355adeb87"
+    },
+    {
+      "file": "20261022000800_storage.sql",
+      "bytes": 4227,
+      "sha256": "861a9b396192985f6886ad629c2e6da125dd51f19704a559f957416352e5283a"
+    },
+    {
+      "file": "20261023000100_booking_flow.sql",
+      "bytes": 14385,
+      "sha256": "ae392a981f95a527e02d4910d83c0caf035f60d07aa9a59e924a0cb6b498bc34"
+    },
+    {
+      "file": "20261024000100_admin_operations.sql",
+      "bytes": 35088,
+      "sha256": "ba8f6eaf14683ae9bd6959f4a993595838317e64c221edea467acc9d433a36b5"
+    },
+    {
+      "file": "20261024000300_admin_bookings.sql",
+      "bytes": 1973,
+      "sha256": "e2c9c6f3c114ead9cd25a7857c8a9081b077140cd2e298eb0ac859d4b204fd3c"
+    },
+    {
+      "file": "20261024000600_admin_content.sql",
+      "bytes": 751,
+      "sha256": "b36fe408864e23ce6a017bbd40ae02fe435b7c40fd1321e8fbea4d6139c86696"
+    },
+    {
+      "file": "20261024000700_admin_engagement.sql",
+      "bytes": 2805,
+      "sha256": "f5d8c7d7f7e499e280443e349d93d46756e01fc0bbad1633e13a4cafd95cc869"
+    },
+    {
+      "file": "20261025000100_admin_payment_receipts.sql",
+      "bytes": 2292,
+      "sha256": "b218aee9335988925acfaf1155cff508990863811c4b42e9b3d3cb9ea3b0420b"
+    },
+    {
+      "file": "20261025000200_booking_integrity.sql",
+      "bytes": 12260,
+      "sha256": "8ecb38ef24b2f6991c28cf964160401b1673873de160f6c00e3490788c2ee680"
+    }
+  ],
+  "bundle": {
+    "path": "supabase-setup/production-schema.sql",
+    "bytes": 161988,
+    "sha256": "07b41f3817754cd7bd37520b5f24cae3cb44dabf6704239f5082657ffb26525b"
+  },
+  "deterministic": true
+}

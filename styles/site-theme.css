@@ -1,0 +1,236 @@
+/* Public content only. Core owns the semantic tokens and document defaults.
+ * The theme prefix wins over the original public rules imported later.
+ * Keep photographs, image overlays, layout, and print rendering unchanged.
+ */
+@media screen {
+  html[data-theme='dark'] .site-page .hero h1,
+  html[data-theme='dark'] .site-page .page-intro h1,
+  html[data-theme='dark'] .site-page .destination-intro h1,
+  html[data-theme='dark'] .site-page .detail-heading h1,
+  html[data-theme='dark'] .site-page .article-page h1,
+  html[data-theme='dark'] .site-page .section-head h2,
+  html[data-theme='dark'] .site-page .content-section > h2,
+  html[data-theme='dark'] .site-page .trip-body h3,
+  html[data-theme='dark'] .site-page .type-card h3,
+  html[data-theme='dark'] .site-page .feature-grid h3,
+  html[data-theme='dark'] .site-page .post-card h3,
+  html[data-theme='dark'] .site-page .best-time h2,
+  html[data-theme='dark'] .site-page .detail-section h2,
+  html[data-theme='dark'] .site-page .timeline h3,
+  html[data-theme='dark'] .site-page .pickups-list h3,
+  html[data-theme='dark'] .site-page .offer-copy h2 {
+    color: var(--theme-text);
+  }
+
+  html[data-theme='dark'] .site-page .hero-lede,
+  html[data-theme='dark'] .site-page .section-head p:not(.eyebrow),
+  html[data-theme='dark'] .site-page .trip-summary,
+  html[data-theme='dark'] .site-page .trip-meta,
+  html[data-theme='dark'] .site-page .trip-foot small,
+  html[data-theme='dark'] .site-page .type-card p,
+  html[data-theme='dark'] .site-page .feature-grid p,
+  html[data-theme='dark'] .site-page .post-card p,
+  html[data-theme='dark'] .site-page .destination-intro .lead,
+  html[data-theme='dark'] .site-page .article-page .lead,
+  html[data-theme='dark'] .site-page .best-time p,
+  html[data-theme='dark'] .site-page .detail-heading > p,
+  html[data-theme='dark'] .site-page .detail-main > .caption,
+  html[data-theme='dark'] .site-page .detail-facts small,
+  html[data-theme='dark'] .site-page .timeline-time small,
+  html[data-theme='dark'] .site-page .timeline p,
+  html[data-theme='dark'] .site-page .inclusions-grid ul,
+  html[data-theme='dark'] .site-page .pickups-list p,
+  html[data-theme='dark'] .site-page .faq-list p,
+  html[data-theme='dark'] .site-page .portrait-placeholder p {
+    color: var(--theme-muted);
+  }
+
+  html[data-theme='dark'] .site-page .hero-copy .eyebrow,
+  html[data-theme='dark'] .site-page .page-intro .eyebrow,
+  html[data-theme='dark'] .site-page .section-head .eyebrow,
+  html[data-theme='dark'] .site-page .destination-intro .eyebrow,
+  html[data-theme='dark'] .site-page .offer-copy .eyebrow,
+  html[data-theme='dark'] .site-page .article-page > .eyebrow,
+  html[data-theme='dark'] .site-page .breadcrumb,
+  html[data-theme='dark'] .site-page .type-number,
+  html[data-theme='dark'] .site-page .post-card small,
+  html[data-theme='dark'] .site-page .timeline-time time,
+  html[data-theme='dark'] .site-page .departures-list .seats,
+  html[data-theme='dark'] .site-page .faq-list summary > span:last-child {
+    color: var(--theme-link);
+  }
+
+  html[data-theme='dark'] .site-page .hero-copy .text-link,
+  html[data-theme='dark'] .site-page .content-section .text-link,
+  html[data-theme='dark'] .site-page .listing .text-link,
+  html[data-theme='dark'] .site-page .contact-card a {
+    color: var(--theme-link);
+    text-decoration-color: var(--theme-accent);
+  }
+
+  html[data-theme='dark'] .site-page .section-type_list,
+  html[data-theme='dark'] .site-page .section-feature_list,
+  html[data-theme='dark'] .site-page .section-reviews,
+  html[data-theme='dark'] .site-page .trip-card,
+  html[data-theme='dark'] .site-page .type-card,
+  html[data-theme='dark'] .site-page .offer-card,
+  html[data-theme='dark'] .site-page .contact-card,
+  html[data-theme='dark'] .site-page .review-grid blockquote {
+    background: var(--theme-surface);
+    color: var(--theme-text);
+  }
+
+  html[data-theme='dark'] .site-page .trip-card,
+  html[data-theme='dark'] .site-page .type-card,
+  html[data-theme='dark'] .site-page .trip-foot,
+  html[data-theme='dark'] .site-page .detail-facts,
+  html[data-theme='dark'] .site-page .detail-section,
+  html[data-theme='dark'] .site-page .timeline li,
+  html[data-theme='dark'] .site-page .departures-list article,
+  html[data-theme='dark'] .site-page .extras-list li,
+  html[data-theme='dark'] .site-page .faq-list details {
+    border-color: var(--theme-border);
+  }
+
+  html[data-theme='dark'] .site-page .trip-card {
+    box-shadow: 0 5px 20px rgb(0 0 0 / .16);
+  }
+
+  html[data-theme='dark'] .site-page .trip-card:hover {
+    box-shadow: 0 15px 35px rgb(0 0 0 / .25);
+  }
+
+  html[data-theme='dark'] .site-page .type-card:hover,
+  html[data-theme='dark'] .site-page .departures-list article {
+    background: var(--theme-surface-raised);
+  }
+
+  html[data-theme='dark'] .site-page .trip-image-link .tag {
+    background: var(--theme-surface-raised);
+    color: var(--theme-link);
+  }
+
+  html[data-theme='dark'] .site-page .trip-foot strong,
+  html[data-theme='dark'] .site-page .detail-facts strong,
+  html[data-theme='dark'] .site-page .faq-list summary {
+    color: var(--theme-text);
+  }
+
+  html[data-theme='dark'] .site-page .type-arrow,
+  html[data-theme='dark'] .site-page .feature-index,
+  html[data-theme='dark'] .site-page .offer-percent,
+  html[data-theme='dark'] .site-page .review-grid blockquote > p[aria-label] {
+    color: var(--theme-accent);
+  }
+
+  html[data-theme='dark'] .site-page .feature-grid article,
+  html[data-theme='dark'] .site-page .best-time,
+  html[data-theme='dark'] .site-page .timeline-time,
+  html[data-theme='dark'] .site-page .pickups-list article,
+  html[data-theme='dark'] .site-page .review-grid blockquote {
+    border-color: var(--theme-accent);
+  }
+
+  html[data-theme='dark'] .site-page .section-text,
+  html[data-theme='dark'] .site-page .article-page .prose,
+  html[data-theme='dark'] .site-page .detail-main > p,
+  html[data-theme='dark'] .site-page .detail-section,
+  html[data-theme='dark'] .site-page .contact-card {
+    color: var(--theme-text);
+  }
+
+  html[data-theme='dark'] .site-page .empty-state,
+  html[data-theme='dark'] .site-page main > .container > .notice,
+  html[data-theme='dark'] .site-page .portrait-placeholder {
+    background: var(--theme-surface);
+    color: var(--theme-muted);
+    border-color: var(--theme-border);
+  }
+
+  html[data-theme='dark'] .site-page .empty-state,
+  html[data-theme='dark'] .site-page main > .container > .notice {
+    border-inline-start-color: var(--theme-accent);
+  }
+
+  html[data-theme='dark'] .site-page .type-intro,
+  html[data-theme='dark'] .site-page .section-cta {
+    background: var(--theme-surface-raised);
+    color: var(--theme-muted);
+    border-color: var(--theme-accent);
+  }
+
+  html[data-theme='dark'] .site-page .type-intro h1,
+  html[data-theme='dark'] .site-page .section-cta .section-head h2 {
+    color: var(--theme-text);
+  }
+
+  html[data-theme='dark'] .site-page .type-intro .lead,
+  html[data-theme='dark'] .site-page .section-cta .section-head p:not(.eyebrow) {
+    color: var(--theme-muted);
+  }
+
+  html[data-theme='dark'] .site-page .type-intro .eyebrow {
+    color: var(--theme-accent);
+  }
+
+  html[data-theme='dark'] .site-page .section-cta .btn-gold {
+    background: var(--theme-accent);
+    color: var(--theme-on-accent);
+  }
+
+  html[data-theme='dark'] .site-page .hero-inset {
+    border-color: var(--theme-bg);
+  }
+
+  html[data-theme='dark'] .site-page .photo,
+  html[data-theme='dark'] .site-page .gallery-stage,
+  html[data-theme='dark'] .site-page .gallery-main,
+  html[data-theme='dark'] .site-page .gallery-thumbnail {
+    background: var(--theme-surface);
+  }
+
+  html[data-theme='dark'] .site-page .photo-fallback {
+    background: linear-gradient(145deg, var(--theme-surface-raised), var(--theme-surface));
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+  }
+
+  html[data-theme='dark'] .site-page .photo-fallback > span,
+  html[data-theme='dark'] .site-page .portrait-placeholder > span {
+    color: var(--theme-accent);
+  }
+
+  html[data-theme='dark'] .site-page .photo-fallback small {
+    color: var(--theme-muted);
+  }
+
+  html[data-theme='dark'] .site-page .gallery-thumbnail[aria-current='true'] {
+    border-color: var(--theme-accent);
+    box-shadow: 0 0 0 2px var(--theme-bg);
+  }
+
+  /* Gallery chrome only: do not target shared dialog styles or label offsets.
+   * In particular, preserve the mobile gallery-label inset-block-end: auto.
+   */
+  html[data-theme='dark'] .site-page .gallery-dialog {
+    background: var(--theme-surface);
+    color: var(--theme-text);
+  }
+
+  html[data-theme='dark'] .site-page .gallery-dialog .dialog-head {
+    background: var(--theme-surface-raised);
+    border-color: var(--theme-border);
+  }
+
+  html[data-theme='dark'] .site-page .gallery-dialog .caption {
+    color: var(--theme-muted);
+  }
+
+  html[data-theme='dark'] .site-page .gallery-label,
+  html[data-theme='dark'] .site-page .gallery-nav,
+  html[data-theme='dark'] .site-page .gallery-counter,
+  html[data-theme='dark'] .site-page .hero-caption,
+  html[data-theme='dark'] .site-page .destination-card h3 {
+    color: #fff;
+  }
+}

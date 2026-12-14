@@ -1,0 +1,37 @@
+# Dependencies and build output
+node_modules/
+.next/
+.next*
+.open-next/
+.cloudflare-build/
+.wrangler/
+.wrangler-dry-run/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files: never commit real values. Only .env.example is tracked.
+.env
+.env.*
+!.env.example
+
+# Local-only files
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vercel/
+.dev.vars*
+coverage/
+artifacts/
+supabase_logs.json
+
+# Local payment receipts / private uploads must never be committed
+receipts/
+payment-receipts/
+*.receipt.*
+
+# Keep the admin route source, not its private uploads.
+!/app/admin/(panel)/bookings/receipts/
+/app/admin/(panel)/bookings/receipts/*
+!/app/admin/(panel)/bookings/receipts/route.ts

@@ -1,0 +1,20 @@
+{
+  "title":"الرئيسية",
+  "description":"ملخص العمل اليومي",
+  "pendingBookings":"حجوزات تحتاج ردًا",
+  "newInquiries":"طلبات جديدة",
+  "today":"رحلات اليوم",
+  "tomorrow":"رحلات الغد",
+  "lowSeats":"مقاعد محدودة خلال 14 يومًا",
+  "expiringHolds":"حجوزات ينتهي تعليقها خلال 6 ساعات",
+  "seats":"المقاعد المتبقية",
+  "manifest":"كشف الركاب",
+  "booking":"فتح الحجز",
+  "noItems":"لا توجد عناصر عاجلة الآن",
+  "quickActions":"إجراءات سريعة",
+  "newBooking":"حجز يدوي جديد",
+  "addDeparture":"إضافة موعد رحلة",
+  "departure":"الموعد",
+  "holdUntil":"ينتهي في",
+  "currency":"ج.م"
+}

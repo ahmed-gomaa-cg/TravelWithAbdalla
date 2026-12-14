@@ -1,0 +1,8 @@
+import Link from "next/link";
+import { EmptyState, FilterBar, PageHeader, Select } from "@/components/admin/ui";
+import { ManifestView } from "@/components/admin/manifest/ManifestView";
+import { requireStaff } from "@/lib/admin/auth";
+import { loadManifest } from "@/lib/admin/manifest/repository";
+import { date } from "@/lib/admin/bookings/core";
+import copy from "@/messages/admin/manifest.json";
+export default async function ManifestPage({searchParams}:{searchParams:Promise<{departure?:string}>}){await requireStaff();const {departure}=await searchParams;const model=await loadManifest(departure);return <><PageHeader title={copy.title} description={copy.description}/><FilterBar action="/admin/manifest"><Select name="departure" label={copy.chooseDeparture} defaultValue={model.selected?.id??""}>{!model.departures.length&&<option value="">{copy.noDepartures}</option>}{model.departures.map(d=><option key={d.id} value={d.id}>{model.catalog.trips.find(t=>t.id===d.trip_id)?.title_ar}{date(d.departure_date)}</option>)}</Select><button className="min-h-11 rounded-md bg-navy px-4 py-2 text-white">{copy.show}</button></FilterBar>{model.selected&&<div className="mb-5 flex flex-wrap gap-3">{[["xlsx",copy.excel],["csv",copy.csv],["print",copy.print]].map(([type,label])=><Link key={type} href={`/admin/manifest/${type}?departure=${model.selected!.id}`} className="inline-flex min-h-11 items-center rounded-md border border-line bg-white px-4 py-2">{label}</Link>)}</div>}{model.rows.length?<ManifestView rows={model.rows} metadata={model.metadata}/>:<EmptyState title={copy.empty} body={copy.emptyBody}/>}</>;}

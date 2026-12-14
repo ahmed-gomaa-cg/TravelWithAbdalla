@@ -1,0 +1,48 @@
+{
+  "name": "travel-with-abdallah",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Travel with Abdallah - production foundation (step 1)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:cloudflare": "opennextjs-cloudflare build && node scripts/finalize-cloudflare-build.mjs",
+    "preview:cloudflare": "wrangler dev --local --ip 127.0.0.1 --port 8788",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "seed:generate": "node scripts/generate-seed.mjs",
+    "seed:check": "node scripts/generate-seed.mjs --check",
+    "test:db": "node scripts/run-sql-tests.mjs",
+    "test:db:local": "node scripts/test-db-local.mjs",
+    "verify:admin": "node scripts/verify-admin.cjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.118.0",
+    "next": "^16.4.2",
+    "next-intl": "^4.14.9",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.11",
+    "@opennextjs/cloudflare": "1.20.15",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.13.0",
+    "eslint-config-next": "^16.4.2",
+    "postcss": "^8.5.31",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^6.0.3",
+    "wrangler": "4.156.0"
+  }
+}

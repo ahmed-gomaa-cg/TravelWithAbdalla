@@ -1,0 +1,10 @@
+"use client";
+import { useActionState, useEffect, useRef } from "react";
+import { submitInquiry } from "@/lib/booking/actions";
+import { TurnstileWidget } from "./TurnstileWidget";
+import { trackAnalytics } from "@/lib/analytics/events";
+export function RealInquiryForm({kind,locale,labels,demo=false}:{kind:"contact"|"group"|"private_yacht";locale:"ar"|"en";labels:Record<string,string>;demo?:boolean}){
+ const [state,action,pending]=useActionState(submitInquiry,{ok:false});const trackedState=useRef<typeof state|null>(null);const textFor=(k:string)=>labels[k]??"";
+ useEffect(()=>{if(state.ok&&state!==trackedState.current&&kind!=="contact"){trackedState.current=state;trackAnalytics({name:"group_inquiry",params:{locale,inquiry_kind:kind}});}},[state,kind,locale]);
+ return <form className="preview-form" action={action}><h2>{textFor("formTitle")}</h2><p className="notice">{demo?textFor("formDemoNote"):textFor("formNote")}</p><input type="hidden" name="kind" value={kind}/><input type="hidden" name="locale" value={locale}/><TurnstileWidget resetSignal={state.error?state:null}/><label>{textFor("name")}<input name="name" required minLength={2} maxLength={120} autoComplete="name"/></label><label>{textFor("phone")}<input name="phone" type="tel" dir="ltr" inputMode="tel" maxLength={11} autoComplete="tel-national"/></label><label>{textFor("emailOptional")}<input name="email" type="email" maxLength={254} autoComplete="email"/></label>{kind!=="contact"&&<><label>{textFor("organization")}<input name="organization" maxLength={200}/></label><label>{textFor("people")}<input name="people" type="number" min="1" max="10000" required/></label></>}<label>{textFor("preferredDate")}<input name="date" type="date"/></label><label>{textFor("message")}<textarea name="message" required minLength={5} maxLength={3000} rows={4}/></label><button className="btn btn-dark" disabled={pending}>{pending?textFor("sending"):textFor("submit")}</button>{state.error&&<p className="form-feedback" role="status">{textFor(state.error)}</p>}{state.ok&&<p className="form-feedback" role="status">{textFor("inquirySuccess")}</p>}</form>;
+}

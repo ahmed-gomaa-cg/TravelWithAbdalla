@@ -1,0 +1,192 @@
+/* Admin-only dark surfaces. Keep screen rules out of the printed manifest. */
+@media screen {
+  html[data-theme='dark'] [data-admin-root] {
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    color-scheme: dark;
+  }
+
+  /* App chrome, cards, tables, and contrasting content panels. */
+  html[data-theme='dark'] [data-admin-root] [class~="bg-offwhite"],
+  html[data-theme='dark'] [data-admin-root] [class~="bg-white"] {
+    background-color: var(--theme-surface);
+  }
+
+  /* NewSectionEditor uses this pale panel background. */
+  html[data-theme='dark'] [data-admin-root] [class~="bg-slate-50"] {
+    background-color: var(--theme-surface-raised);
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="bg-warm"],
+  html[data-theme='dark'] [data-admin-root] details[class~="bg-offwhite"] {
+    background-color: var(--theme-surface-raised);
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="border-line"],
+  html[data-theme='dark'] [data-admin-root] [class~="divide-line"] > :not([hidden]) ~ :not([hidden]) {
+    border-color: var(--theme-border);
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="text-navy"],
+  html[data-theme='dark'] [data-admin-root] [class~="text-ink"] {
+    color: var(--theme-text);
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="text-muted"] {
+    color: var(--theme-muted);
+  }
+
+  html[data-theme='dark'] [data-admin-root] a[class~="text-teal"],
+  html[data-theme='dark'] [data-admin-root] [class~="text-teal-deep"] {
+    color: var(--theme-link);
+  }
+
+  /* Header hierarchy and active navigation. */
+  html[data-theme='dark'] [data-admin-root] [class~="bg-gold"] {
+    background-color: var(--theme-accent);
+    color: var(--theme-on-accent);
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="hover:bg-slate-100"]:hover {
+    background-color: var(--theme-surface-raised);
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="bg-teal"] {
+    background-color: var(--theme-link);
+    color: var(--theme-on-accent);
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="bg-navy"] {
+    background-color: var(--theme-accent);
+    color: var(--theme-on-accent);
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="text-white"][class~="bg-teal"],
+  html[data-theme='dark'] [data-admin-root] [class~="text-white"][class~="bg-navy"] {
+    color: var(--theme-on-accent);
+  }
+
+  /* TemplatesEditor tabs: restyle only the selected variant, not idle tabs. */
+  html[data-theme='dark'] [data-admin-root] [aria-selected="true"][class~="aria-selected:bg-navy"] {
+    background-color: var(--theme-accent);
+    color: var(--theme-on-accent);
+  }
+
+  html[data-theme='dark'] [data-admin-root] [aria-selected="true"][class~="aria-selected:text-white"] {
+    color: var(--theme-on-accent);
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="text-teal"]:not(a),
+  html[data-theme='dark'] [data-admin-root] [class~="border-teal"] {
+    color: var(--theme-link);
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="border-teal"] {
+    border-color: var(--theme-link);
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="bg-teal\/5"] {
+    background-color: rgb(119 212 217 / .12);
+  }
+
+  /* Data-table headings, row separators, and table cells. */
+  html[data-theme='dark'] [data-admin-root] table,
+  html[data-theme='dark'] [data-admin-root] th,
+  html[data-theme='dark'] [data-admin-root] td,
+  html[data-theme='dark'] [data-admin-root] tr[class~="border-b"] {
+    border-color: var(--theme-border);
+  }
+
+  html[data-theme='dark'] [data-admin-root] thead {
+    background-color: var(--theme-surface-raised);
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="bg-slate-100"] {
+    background-color: var(--theme-surface-raised);
+    color: var(--theme-text);
+  }
+
+  /* Inputs, selects, upload pickers, and native disabled/error states. */
+  html[data-theme='dark'] [data-admin-root] input:not([type="checkbox"]):not([type="radio"]),
+  html[data-theme='dark'] [data-admin-root] select,
+  html[data-theme='dark'] [data-admin-root] textarea {
+    border-color: var(--theme-border);
+    background-color: var(--theme-surface);
+    color: var(--theme-text);
+    accent-color: var(--theme-accent);
+  }
+
+  html[data-theme='dark'] [data-admin-root] input::placeholder,
+  html[data-theme='dark'] [data-admin-root] textarea::placeholder {
+    color: var(--theme-muted);
+    opacity: 1;
+  }
+
+  html[data-theme='dark'] [data-admin-root] input[type="file"]::file-selector-button {
+    border: 1px solid var(--theme-border);
+    border-radius: .375rem;
+    background-color: var(--theme-surface-raised);
+    color: var(--theme-text);
+  }
+
+  html[data-theme='dark'] [data-admin-root] input[type="checkbox"],
+  html[data-theme='dark'] [data-admin-root] input[type="radio"] {
+    accent-color: var(--theme-accent);
+  }
+
+  html[data-theme='dark'] [data-admin-root] :disabled {
+    cursor: not-allowed;
+    opacity: .58;
+  }
+
+  html[data-theme='dark'] [data-admin-root] :focus-visible {
+    outline-color: var(--theme-accent);
+  }
+
+  /* Keep warning/success/error meaning visible without pale light-mode fills. */
+  html[data-theme='dark'] [data-admin-root] [class~="bg-amber-50"],
+  html[data-theme='dark'] [data-admin-root] [class~="bg-amber-100"] {
+    background-color: rgb(224 187 117 / .16);
+    color: #f1d69c;
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="text-amber-950"] {
+    color: #f1d69c;
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="text-amber-950"][class~="bg-amber-100"] {
+    background-color: rgb(224 187 117 / .16);
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="bg-emerald-100"] {
+    background-color: rgb(52 211 153 / .16);
+    color: #86efc1;
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="text-emerald-900"] {
+    color: #86efc1;
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="bg-rose-100"] {
+    background-color: rgb(251 113 133 / .16);
+    color: #fda4af;
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="text-rose-900"],
+  html[data-theme='dark'] [data-admin-root] [class~="text-rose-800"],
+  html[data-theme='dark'] [data-admin-root] [class~="border-rose-300"] {
+    color: #fda4af;
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="border-rose-300"] {
+    border-color: #be6574;
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="text-teal-900"] {
+    color: var(--theme-link);
+  }
+
+  html[data-theme='dark'] [data-admin-root] [class~="bg-slate-100"][class~="text-slate-800"] {
+    color: var(--theme-text);
+  }
+}

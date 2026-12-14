@@ -1,0 +1,6 @@
+import "server-only";
+import { getAdminSource, liveQuery } from "@/lib/admin/source";
+import { engagementInquiries, type EngagementInquiry } from "@/lib/admin/demo/engagement";
+
+export type AdminInquiry = EngagementInquiry & { trip_name?: string | null };
+export async function getInquiries(filters: { kind?: string; status?: string }) { const source = await getAdminSource(); if (source.role !== "owner") return { inquiries: [] as AdminInquiry[], role: source.role }; let inquiries: AdminInquiry[]; if (source.mode === "demo") inquiries = engagementInquiries; else { let query = liveQuery(source, "inquiries").select("id,kind,name,phone,email,organization,people_count,preferred_date,trip_id,message,status,locale,admin_notes,created_at").order("created_at", { ascending: false }); if (filters.kind) query = query.eq("kind", filters.kind); if (filters.status) query = query.eq("status", filters.status); const { data, error } = await query; if (error) throw error; inquiries = data as AdminInquiry[]; } if (source.mode === "demo") inquiries = inquiries.filter((row) => (!filters.kind || row.kind === filters.kind) && (!filters.status || row.status === filters.status)); return { inquiries, role: source.role }; }
